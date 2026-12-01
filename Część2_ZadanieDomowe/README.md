@@ -57,7 +57,3 @@ Bez nich nowy plik należałby do prywatnej grupy `developer1` i reszta zespołu
 ### Firewall w Dockerze
 `ufw` steruje regułami iptables w jądrze, a kontener nie ma do nich dostępu bez `--privileged`.
 Dlatego w kontenerze ten krok jest pomijany, a w pełni wykonuje się w jobie „Ubuntu VM”.
-
-### Dlaczego Ubuntu, a nie Alpine
-Polecenia z zadania (`apt`, `useradd`, `ufw`) są typowe dla Debiana i Ubuntu. Alpine używa `apk`
-i `adduser`, więc trzeba by było przepisać rozwiązanie.
