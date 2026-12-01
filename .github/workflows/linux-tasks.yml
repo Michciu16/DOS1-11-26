@@ -1,0 +1,42 @@
+name: Linux – zadania
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  vm:
+    name: Ubuntu VM (runner GitHuba)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zadanie 1 – instalacja i konfiguracja
+        run: sudo bash "Część2_ZadanieDomowe/scripts/01-setup.sh"
+
+      - name: Zadanie 2 – użytkownicy i uprawnienia
+        run: sudo bash "Część2_ZadanieDomowe/scripts/02-users.sh"
+
+      - name: Weryfikacja zadania 2
+        run: sudo bash "Część2_ZadanieDomowe/scripts/verify.sh"
+
+      - name: Idempotentność – ponowne uruchomienie zadania 2
+        run: |
+          sudo bash "Część2_ZadanieDomowe/scripts/02-users.sh"
+          sudo bash "Część2_ZadanieDomowe/scripts/verify.sh"
+
+      - name: Zadanie 3 – eksploracja systemu plików
+        run: sudo bash "Część2_ZadanieDomowe/scripts/03-explore.sh"
+
+  docker:
+    name: Kontener Docker (ubuntu:24.04)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Budowanie obrazu
+        run: docker build -t linux-zadania "Część2_ZadanieDomowe/"
+
+      - name: Uruchomienie wszystkich zadań w kontenerze
+        run: docker run --rm linux-zadania

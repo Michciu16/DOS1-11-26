@@ -1,0 +1,4 @@
+# Skrypty i pliki dla Linuksa zawsze z końcami linii LF (inaczej bash zgłasza błędy "\r")
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.yml       text eol=lf
