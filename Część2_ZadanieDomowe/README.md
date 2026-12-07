@@ -11,7 +11,7 @@
 
 ## Jak sprawdzić
 
-**Bez instalowania czegokolwiek:** otwórz zakładkę **Actions** w repozytorium. Przy każdym
+otwórz zakładkę **Actions** w repozytorium. Przy każdym
 pushu GitHub uruchamia skrypty w dwóch środowiskach:
 - **Ubuntu VM** – prawdziwa maszyna wirtualna z Ubuntu 24.04, wykonują się wszystkie kroki, także `ufw`,
 - **kontener Docker** – czysty obraz `ubuntu:24.04`.
