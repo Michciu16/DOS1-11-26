@@ -78,12 +78,6 @@ Wnioski:
 - `/var/log` trzeba obserwować na serwerach, bo bez rotacji logi potrafią zapełnić dysk,
 - `/var/tmp` to pliki tymczasowe, które w przeciwieństwie do `/tmp` przetrwają restart.
 
-Wynik z mojego systemu (WSL):
-
-```
-<wklej tutaj wynik sudo du -sh /var/*>
-```
-
 ## Monitorowanie zasobów
 
 | Polecenie | Co pokazuje |
