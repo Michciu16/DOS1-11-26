@@ -9,6 +9,12 @@ export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
 
 section "Aktualizacja systemu"
 run apt-get update
+# Na runnerach GitHuba aktualizacja preinstalowanego Firefoxa wywala apt-get upgrade,
+# więc na czas upgrade'u go wstrzymujemy.
+if dpkg -s firefox &>/dev/null; then
+  run apt-mark hold firefox
+  trap 'apt-mark unhold firefox >/dev/null' EXIT
+fi
 run apt-get upgrade -y -o Dpkg::Options::=--force-confold
 
 section "Instalacja podstawowych narzędzi"
