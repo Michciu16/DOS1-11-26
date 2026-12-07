@@ -10,7 +10,7 @@ jobs:
     name: Ubuntu VM (runner GitHuba)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Zadanie 1 – instalacja i konfiguracja
         run: sudo bash "Część2_ZadanieDomowe/scripts/01-setup.sh"
@@ -33,7 +33,7 @@ jobs:
     name: Kontener Docker (ubuntu:24.04)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Budowanie obrazu
         run: docker build -t linux-zadania "Część2_ZadanieDomowe/"
