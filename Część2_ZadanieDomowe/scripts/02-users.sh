@@ -31,6 +31,11 @@ run usermod -aG testers tester1
 section "Katalog $PROJECT_DIR"
 run mkdir -p "$PROJECT_DIR"
 run chown root:developers "$PROJECT_DIR"
+# Usuwamy ACL odziedziczone po katalogu nadrzędnym (np. domyślne ACL na /home na runnerach
+# GitHuba) lub z poprzedniego uruchomienia. Gdy katalog ma ACL, chmod zmienia tylko MASKĘ,
+# a nie uprawnienia grupy-właściciela – developers mogliby zostać bez prawa zapisu.
+run getfacl -p "$PROJECT_DIR"
+run setfacl -b "$PROJECT_DIR"
 # rwx dla właściciela i grupy developers, nic dla pozostałych -> drwxrwx---
 run chmod 770 "$PROJECT_DIR"
 

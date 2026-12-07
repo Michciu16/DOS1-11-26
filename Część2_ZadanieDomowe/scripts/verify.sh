@@ -38,6 +38,7 @@ section "Uprawnienia $PROJECT_DIR"
 check "właściciel: root"                   [ "$(stat -c %U "$PROJECT_DIR")" = root ]
 check "grupa: developers"                  [ "$(stat -c %G "$PROJECT_DIR")" = developers ]
 check "tryb: 770 (drwxrwx---)"             [ "$(stat -c %a "$PROJECT_DIR")" = 770 ]
+check "ACL: group::rwx (grupa developers)"  sh -c "getfacl -p '$PROJECT_DIR' | grep -qx 'group::rwx'"
 check "ACL: group:testers:r-x"             sh -c "getfacl -p '$PROJECT_DIR' | grep -qx 'group:testers:r-x'"
 
 section "Test praktyczny: dostęp jako konkretni użytkownicy"
